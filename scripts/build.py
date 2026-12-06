@@ -134,6 +134,21 @@ for k in retired:
         canonical=BASE+'/'+route(target,lang)
         write(old+'index.html',f'<!doctype html><html lang="{lang}" dir="{("rtl" if lang=="fa" else "ltr")}"><head><meta charset="utf-8"><title>{title}</title><meta name="robots" content="noindex"><link rel="canonical" href="{canonical}"><meta http-equiv="refresh" content="0;url={dest}"></head><body><main><a href="{dest}">{title}</a></main></body></html>')
 write('index.html',page('home','en',True))
+# Preserve the old Pages address after the atlas repository transfer. This is
+# deliberately scoped to the atlas directory; music projects are untouched.
+write('iranian-history-atlas/index.html', '''<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Iranian History Atlas has moved</title><meta name="robots" content="noindex"><link rel="canonical" href="https://iranianhistoryatlas.github.io/"><meta http-equiv="refresh" content="0;url=https://iranianhistoryatlas.github.io/"></head><body><main><h1>Iranian History Atlas has moved</h1><p>The atlas is now available at its independent website.</p><p><a href="https://iranianhistoryatlas.github.io/">https://iranianhistoryatlas.github.io/</a></p><p lang="fa" dir="rtl">اطلس تاریخ ایران به نشانی جدید منتقل شده است.</p><p>If you installed the previous atlas, install it again from the new website.</p></main></body></html>''')
+# Replace the previous atlas's scoped worker, if installed, so a returning PWA
+# can reach the redirect instead of serving its former offline application.
+write('iranian-history-atlas/sw.js', """/* Retire only the former Iranian History Atlas service worker. */
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const names=await caches.keys();
+ await Promise.all(names.filter(name=>name.startsWith('iranian-history-atlas-')).map(name=>caches.delete(name)));
+ await self.clients.claim();
+ await self.registration.unregister();
+})()));
+""")
+
 shutil.copyfile(R/'scripts/setar.webp', O/'assets/setar.webp')
 for size, filename in ((180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')):
     shutil.copyfile(R/'scripts'/filename, O/filename)

@@ -40,3 +40,7 @@ Use SITE_URL to choose the final absolute origin, optionally with a subpath. It 
 ## Rights and attribution
 
 Pouya Hosseini is the project creator. Rights and contacts for each linked application appear on the About pages. Font distributions include their SIL Open Font Licenses in assets/fonts. The new site uses original instructional diagrams and links to external recordings and manuscript collections through their sources. Inclusion of a link grants no additional redistribution rights. See [LICENSE](LICENSE) for the rights notice governing original editorial and software material.
+
+## Legacy Iranian History Atlas address
+
+The former `/iranian-history-atlas/` path is retained as a static redirect to https://iranianhistoryatlas.github.io/. A narrowly scoped replacement service worker retires the old atlas cache when the browser updates it. No music application URLs are changed. Old installed atlas shortcuts may require removal and reinstallation from the new address.

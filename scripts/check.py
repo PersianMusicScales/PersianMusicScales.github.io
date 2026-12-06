@@ -31,6 +31,13 @@ for page in sorted(root.rglob('index.html')):
     refresh=next((a for a in d.tags('meta') if a.get('http-equiv')=='refresh'),None)
     if refresh:
         target=refresh['content'].split('0;url=',1)[1]
+        if page.relative_to(root).as_posix()=='iranian-history-atlas/index.html':
+            assert target=='https://iranianhistoryatlas.github.io/',page
+            assert d.tags('a')[0]['href']==target,page
+            assert any(a.get('rel')=='canonical' and a.get('href')==target for a in d.tags('link')),page
+            assert any(a.get('name')=='robots' and a.get('content')=='noindex' for a in d.tags('meta')),page
+            assert (page.parent/'sw.js').is_file(),page
+            continue
         destination=(page.parent/target/'index.html').resolve()
         assert destination.is_file() and destination.parent.parent.name==lang,page
         assert destination.parent.name in ('article','tools'),page

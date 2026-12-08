@@ -82,6 +82,17 @@ en=Document();en.feed((root/'en/index.html').read_text())
 root_canonical=next(a['href'] for a in home.tags('link') if a.get('rel')=='canonical')
 assert root_canonical==next(a['href'] for a in en.tags('link') if a.get('rel')=='canonical')
 assert root_canonical in seen and not root_canonical.endswith('/en/')
+# Verify the companion atlas is discoverable in the main content, not only the footer.
+for filename in ('index.html','en/index.html','fa/index.html'):
+    source=(root/filename).read_text()
+    main=source.split('<main id="content">',1)[1].split('</main>',1)[0]
+    assert 'href="https://worldmusicscalesatlas.github.io/"' in main,filename
+for lang in ('en','fa'):
+    d=Document();d.feed((root/lang/'tools/index.html').read_text())
+    links={a.get('href') for a in d.tags('a')}
+    for suffix in ('reference/','reference/audio-analysis.html','data/persian-scales.json'):
+        assert 'https://persianmusicscales.github.io/Persian-Music-Scales-App/'+suffix in links,(lang,suffix)
+
 for u in site.findall('./{*}url'):
     alts=u.findall('./{http://www.w3.org/1999/xhtml}link')
     assert {a.attrib['hreflang'] for a in alts}=={'en','fa','x-default'}

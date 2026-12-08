@@ -221,6 +221,10 @@
           "From the scale explorer, select a file or record a clear phrase. Replay the original beside the synthesized melody and listen for places where tracking follows an overtone or a bass note. The timeline and radial display help locate those moments. Audio decoding and analysis run in the browser."
         ],
         [
+          "Prepare a recording",
+          "Select a browser-supported audio file, record a phrase using the microphone, or try the built-in Jane Oshagh example. On first microphone use, grant permission and wait for the control to be ready. MP3, WAV, M4A and OGG support varies by browser. Recorded and uploaded audio is analysed locally; the built-in example is downloaded when selected."
+        ],
+        [
           "Read the two recognition results",
           "The circle ranks scale and tonic candidates using pitch and melodic evidence. The V4 panel compares a recording’s opening with up to three passages and reports which Persian modal labels receive support. Natural Minor has a separate pitch-and-tonic check. If the readings differ, inspect the passage times, hear the cadence and try another candidate. Passage agreement is a count, and the project reports no independent accuracy estimate for passage voting or Natural Minor."
         ],
@@ -245,6 +249,18 @@
         [
           "Passage recognition and development evaluation",
           "https://github.com/PersianMusicScales/Persian-Music-Scales-App/blob/main/experimental/v4_comparison/README.md"
+        ],
+        [
+          "Theory reference and glossary",
+          "https://persianmusicscales.github.io/Persian-Music-Scales-App/reference/"
+        ],
+        [
+          "Audio analysis methodology",
+          "https://persianmusicscales.github.io/Persian-Music-Scales-App/reference/audio-analysis.html"
+        ],
+        [
+          "Machine-readable scale dataset",
+          "https://persianmusicscales.github.io/Persian-Music-Scales-App/data/persian-scales.json"
         ]
       ]
     },
@@ -263,6 +279,10 @@
         [
           "دنبال کردن ملودی در یک ضبط",
           "در کاوشگر، فایل صوتی انتخاب کنید یا جمله‌ای روشن ضبط کنید. صدای اصلی و ملودی بازسازی‌شده را یکی پس از دیگری بشنوید. آیا جایی برنامه به جای خط ملودی، صدای بم یا یکی از هارمونیک‌ها را دنبال کرده است؟ با خط زمان و نمایش شعاعی می‌توانید آن لحظه را پیدا کنید. تحلیل صدا در مرورگر انجام می‌شود."
+        ],
+        [
+          "آماده‌سازی یک ضبط",
+          "یک فایل صوتی سازگار با مرورگر انتخاب کنید، با میکروفن جمله‌ای ضبط کنید یا نمونهٔ آمادهٔ «جان عشاق» را بیازمایید. در نخستین استفاده، به مرورگر اجازهٔ دسترسی به میکروفن بدهید و منتظر آماده‌شدن کنترل ضبط بمانید. پشتیبانی از قالب‌های MP3، WAV، M4A و OGG به مرورگر بستگی دارد. صدای ضبط‌شده و فایل‌های انتخابی به‌صورت محلی تحلیل می‌شوند؛ نمونهٔ آماده هنگام انتخاب بارگیری می‌شود."
         ],
         [
           "خواندن دو نتیجهٔ تحلیل",
@@ -289,6 +309,18 @@
         [
           "روش شناسایی بخش‌های اجرا و ارزیابی مدل (انگلیسی)",
           "https://github.com/PersianMusicScales/Persian-Music-Scales-App/blob/main/experimental/v4_comparison/README.md"
+        ],
+        [
+          "مرجع نظریه و واژه‌نامه",
+          "https://persianmusicscales.github.io/Persian-Music-Scales-App/reference/"
+        ],
+        [
+          "روش تحلیل صوت",
+          "https://persianmusicscales.github.io/Persian-Music-Scales-App/reference/audio-analysis.html"
+        ],
+        [
+          "داده‌های گام‌ها در قالب JSON",
+          "https://persianmusicscales.github.io/Persian-Music-Scales-App/data/persian-scales.json"
         ]
       ]
     }
